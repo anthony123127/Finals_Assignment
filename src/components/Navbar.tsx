@@ -1,64 +1,43 @@
-import { NavLink } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import './Navbar.css';
 
 const Navbar = () => {
   const { theme, toggleTheme } = useTheme();
+  const location = useLocation();
+
+  const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav className="navbar">
+    <nav className="navbar glass-card">
       <div className="nav-container">
-        <NavLink to="/" className="nav-logo">
-          MyPortfolio
-        </NavLink>
-        <ul className="nav-menu">
-          <li className="nav-item">
-            <NavLink 
-              to="/" 
-              className={({ isActive }) => isActive ? 'nav-links active' : 'nav-links'}
-            >
-              Home
-            </NavLink>
-          </li>
-          <li className="nav-item">
-            <NavLink 
-              to="/about" 
-              className={({ isActive }) => isActive ? 'nav-links active' : 'nav-links'}
-            >
-              About Me
-            </NavLink>
-          </li>
-          <li className="nav-item">
-            <NavLink 
-              to="/contact" 
-              className={({ isActive }) => isActive ? 'nav-links active' : 'nav-links'}
-            >
-              Contact Me
-            </NavLink>
-          </li>
-        </ul>
+        <Link to="/" className="nav-logo">
+          <span className="logo-dot"></span>
+          PORTFOLIO
+        </Link>
+        
+        <div className="nav-links">
+          <Link to="/" className={isActive('/') ? 'active' : ''}>Home</Link>
+          <Link to="/about" className={isActive('/about') ? 'active' : ''}>About</Link>
+          <Link to="/contact" className={isActive('/contact') ? 'active' : ''}>Contact</Link>
+        </div>
+
         <div className="theme-switcher">
           <button 
             onClick={() => toggleTheme('midnight')} 
-            className={theme === 'midnight' ? 'theme-btn active' : 'theme-btn'}
+            className={`theme-btn midnight ${theme === 'midnight' ? 'active' : ''}`}
             title="Midnight"
-          >
-            M
-          </button>
+          >M</button>
           <button 
             onClick={() => toggleTheme('emerald')} 
-            className={theme === 'emerald' ? 'theme-btn active' : 'theme-btn'}
+            className={`theme-btn emerald ${theme === 'emerald' ? 'active' : ''}`}
             title="Emerald"
-          >
-            E
-          </button>
+          >E</button>
           <button 
             onClick={() => toggleTheme('solarized')} 
-            className={theme === 'solarized' ? 'theme-btn active' : 'theme-btn'}
+            className={`theme-btn solarized ${theme === 'solarized' ? 'active' : ''}`}
             title="Solarized"
-          >
-            S
-          </button>
+          >S</button>
         </div>
       </div>
     </nav>

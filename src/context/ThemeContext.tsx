@@ -21,7 +21,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   };
 
   useEffect(() => {
-    document.body.className = `theme-${theme}`;
+    document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
   return (

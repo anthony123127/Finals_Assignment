@@ -1,97 +1,99 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import type { SubmitHandler } from 'react-hook-form';
-import Modal from './Modal';
 
-type ContactValues = {
-  sender: string;
+interface IFormInput {
+  name: string;
+  email: string;
   message: string;
-};
+}
 
 const ContactSection = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [submittedData, setSubmittedData] = useState<ContactValues | null>(null);
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<IFormInput>();
+  const [showModal, setShowModal] = useState(false);
+  const [submittedName, setSubmittedName] = useState('');
 
-  const { 
-    register, 
-    handleSubmit, 
-    reset,
-    formState: { errors } 
-  } = useForm<ContactValues>();
-
-  const onSubmit: SubmitHandler<ContactValues> = (data) => {
-    setSubmittedData(data);
-    setIsModalOpen(true);
+  const onSubmit: SubmitHandler<IFormInput> = (data) => {
+    setSubmittedName(data.name);
+    setShowModal(true);
     reset();
   };
 
   return (
-    <section className="contact-section" style={{ padding: '3rem 2rem', maxWidth: '600px', margin: '0 auto' }}>
-      <h2 style={{ textAlign: 'center', marginBottom: '2rem' }}>Send me a Message</h2>
-      
-      <form onSubmit={handleSubmit(onSubmit)} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-        <div className="form-group">
-          <label htmlFor="sender" style={{ display: 'block', marginBottom: '0.5rem' }}>Sender Name</label>
-          <input
-            id="sender"
-            {...register('sender', { required: 'Name is required' })}
-            style={{ 
-              width: '100%', 
-              padding: '0.8rem', 
-              borderRadius: '5px', 
-              border: '1px solid var(--primary-color)',
-              background: 'var(--surface-color)',
-              color: 'var(--text-color)'
-            }}
-            placeholder="Your Name"
-          />
-          {errors.sender && <span style={{ color: 'red', fontSize: '0.8rem' }}>{errors.sender.message}</span>}
+    <section className="contact-section" style={{ padding: '8rem 2rem', maxWidth: '800px', margin: '0 auto' }}>
+      <div className="glass-card fadeIn" style={{ padding: '4rem' }}>
+        <h2 style={{ fontSize: '2.5rem', marginBottom: '1.5rem', textAlign: 'center' }}>Get in Touch</h2>
+        <p style={{ textAlign: 'center', color: 'var(--text-muted)', marginBottom: '3rem' }}>
+          Available for collaborations and technical consultations.
+        </p>
+        
+        <form onSubmit={handleSubmit(onSubmit)} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <div className="form-group">
+            <label style={{ display: 'block', fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>Full Name</label>
+            <input 
+              {...register("name", { required: "Name is required" })} 
+              className="glass-input"
+              placeholder="Ramos"
+              style={{ 
+                width: '100%', padding: '1rem', borderRadius: '10px', border: '1px solid var(--border-color)', 
+                background: 'rgba(255,255,255,0.02)', color: 'var(--text-color)', outline: 'none'
+              }}
+            />
+            {errors.name && <span className="form-error" style={{ color: '#e74c3c', fontSize: '0.8rem', marginTop: '0.3rem' }}>{errors.name.message}</span>}
+          </div>
+
+          <div className="form-group">
+            <label style={{ display: 'block', fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>Email Address</label>
+            <input 
+              {...register("email", { 
+                required: "Email is required",
+                pattern: { value: /^\S+@\S+$/i, message: "Invalid email format" }
+              })} 
+              className="glass-input"
+              placeholder="ramos@example.com"
+              style={{ 
+                width: '100%', padding: '1rem', borderRadius: '10px', border: '1px solid var(--border-color)', 
+                background: 'rgba(255,255,255,0.02)', color: 'var(--text-color)', outline: 'none'
+              }}
+            />
+            {errors.email && <span className="form-error" style={{ color: '#e74c3c', fontSize: '0.8rem', marginTop: '0.3rem' }}>{errors.email.message}</span>}
+          </div>
+
+          <div className="form-group">
+            <label style={{ display: 'block', fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>Message</label>
+            <textarea 
+              {...register("message", { required: "Message is required" })} 
+              className="glass-input"
+              placeholder="How can I help you?"
+              style={{ 
+                width: '100%', padding: '1rem', borderRadius: '10px', border: '1px solid var(--border-color)', 
+                background: 'rgba(255,255,255,0.02)', color: 'var(--text-color)', outline: 'none', minHeight: '150px'
+              }}
+            />
+            {errors.message && <span className="form-error" style={{ color: '#e74c3c', fontSize: '0.8rem', marginTop: '0.3rem' }}>{errors.message.message}</span>}
+          </div>
+
+          <button type="submit" className="btn-primary" style={{ marginTop: '1rem' }}>Send Message</button>
+        </form>
+      </div>
+
+      {showModal && (
+        <div className="modal-overlay" style={{
+          position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+          background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(10px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1100
+        }}>
+          <div className="modal-content glass-card fadeIn" style={{ padding: '3rem', textAlign: 'center', maxWidth: '400px' }}>
+            <div style={{ 
+              width: '60px', height: '60px', background: 'var(--primary-color)', borderRadius: '50%', margin: '0 auto 1.5rem',
+              display: 'flex', justifyContent: 'center', alignItems: 'center', color: '#fff', fontSize: '1.5rem'
+            }}>✓</div>
+            <h3 style={{ fontSize: '1.5rem' }}>Message Received!</h3>
+            <p style={{ color: 'var(--text-muted)', marginTop: '1rem', marginBottom: '2rem' }}>
+              Thank you, <strong>{submittedName}</strong>. I will get back to you shortly.
+            </p>
+            <button onClick={() => setShowModal(false)} className="btn-primary" style={{ width: '100%' }}>Close</button>
+          </div>
         </div>
-
-        <div className="form-group">
-          <label htmlFor="message" style={{ display: 'block', marginBottom: '0.5rem' }}>Message</label>
-          <textarea
-            id="message"
-            {...register('message', { required: 'Message is required' })}
-            rows={5}
-            style={{ 
-              width: '100%', 
-              padding: '0.8rem', 
-              borderRadius: '5px', 
-              border: '1px solid var(--primary-color)',
-              background: 'var(--surface-color)',
-              color: 'var(--text-color)',
-              resize: 'vertical'
-            }}
-            placeholder="How can I help you?"
-          />
-          {errors.message && <span style={{ color: 'red', fontSize: '0.8rem' }}>{errors.message.message}</span>}
-        </div>
-
-        <button 
-          type="submit" 
-          style={{ 
-            padding: '1rem', 
-            background: 'var(--primary-color)', 
-            color: '#fff', 
-            border: 'none', 
-            borderRadius: '5px', 
-            cursor: 'pointer',
-            fontWeight: 'bold',
-            fontSize: '1rem'
-          }}
-        >
-          Send Message
-        </button>
-      </form>
-
-      {submittedData && (
-        <Modal 
-          isOpen={isModalOpen} 
-          onClose={() => setIsModalOpen(false)} 
-          sender={submittedData.sender} 
-          message={submittedData.message} 
-        />
       )}
     </section>
   );
