@@ -4,12 +4,46 @@
   box-sizing: border-box;
 }
 
+:root {
+  /* Default: Midnight */
+  --bg-color: #0b0e14;
+  --text-color: #e6edf3;
+  --primary-color: #58a6ff;
+  --secondary-color: #1f6feb;
+  --surface-color: #161b22;
+}
+
+body.theme-midnight {
+  --bg-color: #0b0e14;
+  --text-color: #e6edf3;
+  --primary-color: #58a6ff;
+  --secondary-color: #1f6feb;
+  --surface-color: #161b22;
+}
+
+body.theme-emerald {
+  --bg-color: #062016;
+  --text-color: #ecf3f0;
+  --primary-color: #10b981;
+  --secondary-color: #059669;
+  --surface-color: #064e3b;
+}
+
+body.theme-solarized {
+  --bg-color: #fdf6e3;
+  --text-color: #586e75;
+  --primary-color: #cb4b16;
+  --secondary-color: #d33682;
+  --surface-color: #eee8d5;
+}
+
 body {
   font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  color: #213547;
-  background-color: #ffffff;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .app-container {
@@ -24,9 +58,30 @@ body {
 
 h1, h2, h3 {
   line-height: 1.1;
+  color: var(--primary-color);
 }
 
 a {
   text-decoration: none;
   color: inherit;
+}
+
+/* Ensure components use variables */
+.navbar {
+  background: var(--surface-color) !important;
+  color: var(--text-color) !important;
+}
+
+.footer {
+  background: var(--surface-color) !important;
+  color: var(--text-color) !important;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+}
+
+.feature-list, .skill-section, .social-links {
+  background: var(--surface-color) !important;
+  color: var(--text-color) !important;
 }
